@@ -1,452 +1,450 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090812">
-<meta name="description" content="CUTFAST — динамичный монтаж TikTok, Reels и YouTube Shorts. Заказывай монтаж и покупай инструменты для авторов.">
-<title>CUTFAST — Video Editing Studio</title>
-<style>
-:root {
-  --bg:#090812;
-  --panel:#151321;
-  --panel2:#1d192c;
-  --line:#302a43;
-  --purple:#a78bfa;
-  --white:#f8f6ff;
-  --muted:#aaa5bc;
-  --green:#66e6b0;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-.wrap{max-width:1120px;margin:auto;padding:0 22px}
-.nav{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:24px 0;border-bottom:1px solid var(--line);
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px}
-.logo span,.accent{color:var(--purple)}
-.navlinks{display:flex;gap:22px;align-items:center;color:#d0ccdc;font-size:14px}
-.navlinks a:hover{color:var(--purple)}
-.menu-btn{display:none}
-.btn{
-  display:inline-block;padding:14px 19px;border-radius:12px;
-  background:var(--purple);color:#110d1d;font-weight:800;
-  border:1px solid var(--purple);cursor:pointer;text-align:center;
-}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn.secondary{background:transparent;color:var(--white);border-color:#514768}
-.btn.small{padding:10px 14px;font-size:13px}
-.hero{
-  padding:90px 0 75px;
-  background:radial-gradient(ellipse at 80% 20%,#39266c66,transparent 45%);
-}
-.tag{
-  color:var(--purple);font-size:12px;font-weight:bold;
-  letter-spacing:2px;text-transform:uppercase;
-}
-.hero h1{
-  max-width:850px;font-size:clamp(43px,8vw,82px);
-  line-height:.98;letter-spacing:-3px;margin:20px 0;
-}
-.hero h1 span{color:var(--purple)}
-.lead{max-width:680px;color:var(--muted);font-size:19px;line-height:1.65}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.stats{display:flex;gap:45px;flex-wrap:wrap;margin-top:55px}
-.stat strong{display:block;font-size:25px;color:var(--purple)}
-.stat span{font-size:12px;color:var(--muted)}
-.section{padding:65px 0;border-top:1px solid var(--line)}
-.section-head{max-width:700px;margin-bottom:27px}
-.eyebrow{font-size:11px;color:var(--purple);letter-spacing:2px;font-weight:bold}
-h2{font-size:clamp(28px,5vw,40px);margin:10px 0}
-.intro{color:var(--muted);line-height:1.65}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{
-  padding:23px;background:var(--panel);border:1px solid var(--line);
-  border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;
-}
-.card h3{font-size:20px;margin:8px 0}
-.card p{color:var(--muted);line-height:1.6;font-size:14px}
-.card .btn{margin-top:auto}
-.card-icon{font-size:27px}
-.price{font-size:35px;font-weight:900;color:var(--purple);margin:8px 0}
-.portfolio-card{
-  min-height:225px;justify-content:space-between;
-  background:linear-gradient(145deg,#211b37,#11101a);
-}
-.video-placeholder{
-  width:100%;aspect-ratio:16/9;border:1px dashed #655582;
-  border-radius:12px;display:grid;place-items:center;
-  color:#c6b6ff;background:#100e1a;font-size:13px;text-align:center;
-  padding:12px;
-}
-.pill{
-  display:inline-block;border:1px solid #554b76;color:#c9baff;
-  border-radius:30px;padding:6px 10px;font-size:11px;
-}
-.product-card{position:relative}
-.product-card .pill{margin-bottom:10px}
-.product-card .btn{width:100%;margin-top:15px}
-.price-card .btn{width:100%;margin-top:18px}
-.feature-list{padding-left:19px;color:var(--muted);line-height:1.9;font-size:14px}
-.highlight{
-  border-color:#7660aa;
-  background:linear-gradient(145deg,#211a36,#151321);
-}
-.formbox{
-  max-width:760px;padding:25px;background:var(--panel);
-  border:1px solid var(--line);border-radius:18px;
-}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{display:flex;flex-direction:column;gap:8px}
-.field.full{grid-column:1/-1}
-label{font-size:13px;color:#ded9ed}
-input,select,textarea{
-  width:100%;padding:13px;border-radius:10px;
-  background:#0d0b16;color:white;border:1px solid #49415e;
-}
-textarea{min-height:110px;resize:vertical}
-.formbox button{margin-top:17px}
-.note{font-size:12px;color:#8f899f;line-height:1.6}
-.review-empty{
-  border:1px dashed #514768;border-radius:16px;
-  padding:25px;color:var(--muted);line-height:1.6;
-}
-details{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:12px;padding:17px 19px;margin-bottom:10px;
-}
-summary{cursor:pointer;font-weight:bold}
-details p{color:var(--muted);line-height:1.6;font-size:14px}
-.cta{
-  padding:40px;border-radius:22px;
-  background:radial-gradient(circle at 90% 20%,#6947a866,transparent 45%),var(--panel);
-  border:1px solid var(--line);
-}
-.footer{
-  padding:30px 0 45px;border-top:1px solid var(--line);
-  color:var(--muted);font-size:13px;
-}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:760px){
-  .grid{grid-template-columns:1fr 1fr}
-  .navlinks{gap:12px;font-size:12px}
-  .hero{padding:65px 0}
-  .stats{gap:25px}
-}
-@media(max-width:540px){
-  .grid{grid-template-columns:1fr}
-  .nav{align-items:flex-start}
-  .navlinks{display:none}
-  .hero h1{letter-spacing:-2px}
-  .fields{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .cta{padding:25px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CUTFAST — динамичный монтаж видео для TikTok, Reels и YouTube Shorts.">
+  <title>CUTFAST — Video Editing</title>
+  <style>
+    :root {
+      --bg: #090910;
+      --card: #151522;
+      --text: #f7f7ff;
+      --muted: #a4a4b8;
+      --purple: #9147ff;
+      --pink: #ff3dba;
+      --line: #29293b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9,9,16,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .logo span { color: var(--pink); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: white; }
+
+    .container {
+      max-width: 1100px;
+      padding: 0 22px;
+      margin: auto;
+    }
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 20%, #482078 0%, transparent 48%),
+        var(--bg);
+    }
+    .hero-content { max-width: 850px; margin: auto; padding: 85px 0; }
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid #7741bd;
+      border-radius: 30px;
+      color: #d7baff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: 1.04;
+      margin-bottom: 22px;
+      font-weight: 900;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 10px;
+      background: linear-gradient(100deg, var(--purple), var(--pink));
+      color: white;
+      font-weight: bold;
+      border: 0;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .btn:hover { transform: translateY(-3px); filter: brightness(1.12); }
+    .btn.secondary {
+      background: transparent;
+      border: 1px solid #55556b;
+    }
+
+    section { padding: 80px 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(30px, 5vw, 44px);
+      margin-bottom: 12px;
+    }
+    .intro {
+      color: var(--muted);
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 38px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 25px;
+      border-radius: 16px;
+      transition: .2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #8246c8;
+    }
+    .card h3 { font-size: 21px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .emoji { font-size: 30px; margin-bottom: 12px; }
+    .price { font-size: 34px; font-weight: 900; margin: 16px 0; }
+    .price small { font-size: 14px; color: var(--muted); font-weight: normal; }
+    .card ul { list-style: none; color: var(--muted); font-size: 14px; margin: 16px 0; }
+    .card li { margin: 7px 0; }
+    .card li::before { content: "✓ "; color: #bb83ff; }
+    .featured { border-color: var(--purple); }
+
+    .portfolio-box {
+      min-height: 170px;
+      border: 1px dashed #55556b;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      background: #10101b;
+    }
+    .soon {
+      display: inline-block;
+      color: #d6b7ff;
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .highlight {
+      background: linear-gradient(120deg, #21123a, #171322);
+      border: 1px solid #59358b;
+    }
+
+    .form-wrap {
+      max-width: 600px;
+      margin: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 28px;
+      border-radius: 16px;
+    }
+    .form-wrap label { display: block; margin: 15px 0 6px; }
+    .form-wrap input, .form-wrap textarea, .form-wrap select {
+      width: 100%;
+      background: #0c0c16;
+      color: white;
+      border: 1px solid #38384b;
+      border-radius: 9px;
+      padding: 13px;
+    }
+    .form-wrap textarea { min-height: 100px; resize: vertical; }
+    .form-wrap button { width: 100%; margin-top: 20px; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .faq-item h3 { font-size: 17px; margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 14px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 35px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer .logo { color: white; margin-bottom: 10px; }
+
+    @media (max-width: 650px) {
+      nav { flex-direction: column; }
+      .nav-links { justify-content: center; gap: 12px; }
+      .hero { min-height: 500px; }
+      section { padding: 60px 0; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
 
-<nav class="nav">
-  <a class="logo" href="#">CUT<span>FAST</span></a>
-  <div class="navlinks">
-    <a href="#services">Услуги</a>
-    <a href="#portfolio">Портфолио</a>
-    <a href="#prices">Цены</a>
-    <a href="#digital">Магазин</a>
-    <a href="#faq">FAQ</a>
-  </div>
-  <a class="btn small" href="https://t.me/Champan_boss">Связаться ↗</a>
-</nav>
-
-<header class="hero">
-  <div class="tag">Video editing studio · Creator tools</div>
-  <h1>Твои моменты.<br><span>Максимальный драйв.</span></h1>
-  <p class="lead">
-    Превращаем исходники в динамичные короткие видео.
-    Монтаж TikTok, Reels и YouTube Shorts с эффектами,
-    субтитрами, зумами и звуковыми акцентами.
-  </p>
-  <div class="actions">
-    <a class="btn" href="#order">Заказать монтаж</a>
-    <a class="btn secondary" href="#portfolio">Наше портфолио</a>
-  </div>
-  <div class="stats">
-    <div class="stat"><strong>9:16</strong><span>Вертикальный формат</span></div>
-    <div class="stat"><strong>€2</strong><span>Стартовая цена</span></div>
-    <div class="stat"><strong>3</strong><span>Площадки для контента</span></div>
-  </div>
+<header>
+  <nav>
+    <a class="logo" href="#home">CUT<span>FAST</span></a>
+    <div class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#prices">Цены</a>
+      <a href="#digital">Магазин</a>
+      <a href="#contact">Заказать</a>
+    </div>
+  </nav>
 </header>
 
-<section class="section" id="services">
-  <div class="section-head">
-    <div class="eyebrow">ЧТО МЫ ДЕЛАЕМ</div>
-    <h2>Монтаж, который цепляет</h2>
-    <p class="intro">Подбираем темп и оформление под исходный материал и задачу автора.</p>
-  </div>
-  <div class="grid">
-    <article class="card">
-      <div class="card-icon">⚡</div>
-      <h3>Динамичный монтаж</h3>
-      <p>Быстрые склейки, зумы, акценты и ритмичный темп.</p>
-    </article>
-    <article class="card">
-      <div class="card-icon">💬</div>
-      <h3>Субтитры</h3>
-      <p>Крупные читаемые подписи и выделение важных слов.</p>
-    </article>
-    <article class="card">
-      <div class="card-icon">🎧</div>
-      <h3>Эффекты и звук</h3>
-      <p>Мемы, звуковые вставки и визуальные эффекты по ситуации.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="portfolio">
-  <div class="section-head">
-    <div class="eyebrow">НАШИ РАБОТЫ</div>
-    <h2>Портфолио CUTFAST</h2>
-    <p class="intro">Здесь будут размещены реальные примеры монтажа. Добавим видео после загрузки твоих готовых роликов.</p>
-  </div>
-  <div class="grid">
-    <article class="card portfolio-card">
-      <span class="pill">МЕСТО ДЛЯ РОЛИКА 01</span>
-      <div class="video-placeholder">🎬<br>Пример монтажа игрового момента</div>
-      <h3>Gaming montage</h3>
-      <p>Динамика, зумы, субтитры и звуковые акценты.</p>
-    </article>
-    <article class="card portfolio-card">
-      <span class="pill">МЕСТО ДЛЯ РОЛИКА 02</span>
-      <div class="video-placeholder">🎬<br>Пример монтажа стрима</div>
-      <h3>Streamer highlights</h3>
-      <p>Лучшие моменты, мемы и быстрые переходы.</p>
-    </article>
-    <article class="card portfolio-card">
-      <span class="pill">МЕСТО ДЛЯ РОЛИКА 03</span>
-      <div class="video-placeholder">🎬<br>Пример вертикального видео</div>
-      <h3>Short-form video</h3>
-      <p>Вертикальный формат для TikTok, Reels и Shorts.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="prices">
-  <div class="section-head">
-    <div class="eyebrow">ПРОЗРАЧНЫЕ ЦЕНЫ</div>
-    <h2>Пакеты монтажа</h2>
-    <p class="intro">Стартовые цены. Детали и сроки согласуем перед началом работы.</p>
-  </div>
-  <div class="grid">
-    <article class="card price-card">
-      <h3>Старт</h3>
-      <div class="price">€2</div>
-      <p>Один короткий вертикальный ролик.</p>
-      <ul class="feature-list">
-        <li>Монтаж одного видео</li>
-        <li>Базовые эффекты</li>
-        <li>Вертикальный формат</li>
-      </ul>
-      <a class="btn secondary" href="#order" data-package="1 ролик — €2">Выбрать пакет</a>
-    </article>
-    <article class="card price-card highlight">
-      <span class="pill">ПОПУЛЯРНЫЙ ВАРИАНТ</span>
-      <h3>Creator</h3>
-      <div class="price">€10</div>
-      <p>Пять роликов для регулярных публикаций.</p>
-      <ul class="feature-list">
-        <li>Пакет из 5 роликов</li>
-        <li>Субтитры и эффекты</li>
-        <li>Единый стиль оформления</li>
-      </ul>
-      <a class="btn" href="#order" data-package="5 роликов — €10">Выбрать пакет</a>
-    </article>
-    <article class="card price-card">
-      <h3>Pro</h3>
-      <div class="price">€20</div>
-      <p>Десять роликов для активного контента.</p>
-      <ul class="feature-list">
-        <li>Пакет из 10 роликов</li>
-        <li>Динамичный монтаж</li>
-        <li>Согласование стиля</li>
-      </ul>
-      <a class="btn secondary" href="#order" data-package="10 роликов — €20">Выбрать пакет</a>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="order">
-  <div class="section-head">
-    <div class="eyebrow">ТВОЙ ПРОЕКТ</div>
-    <h2>Оставить заявку</h2>
-    <p class="intro">Заполни форму. Telegram откроется с подготовленным сообщением. Проверь его и отправь.</p>
-  </div>
-  <form class="formbox" id="orderForm">
-    <div class="fields">
-      <div class="field">
-        <label for="name">Твоё имя *</label>
-        <input id="name" name="name" placeholder="Как к тебе обращаться?" required>
-      </div>
-      <div class="field">
-        <label for="contact">Telegram или контакт</label>
-        <input id="contact" name="contact" placeholder="@username">
-      </div>
-      <div class="field">
-        <label for="pack">Пакет</label>
-        <select id="pack" name="pack">
-          <option>1 ролик — €2</option>
-          <option>5 роликов — €10</option>
-          <option>10 роликов — €20</option>
-          <option>Нужен индивидуальный расчёт</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="platform">Площадка</label>
-        <select id="platform" name="platform">
-          <option>TikTok</option>
-          <option>Instagram Reels</option>
-          <option>YouTube Shorts</option>
-          <option>Другое</option>
-        </select>
-      </div>
-      <div class="field full">
-        <label for="details">Расскажи о задаче</label>
-        <textarea id="details" name="details" placeholder="Например: нарезка стрима, 30–45 секунд, субтитры и мемы..."></textarea>
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="tag">VIDEO EDITING STUDIO</div>
+      <h1>ТВОЁ ВИДЕО.<br><span>НОВЫЙ УРОВЕНЬ.</span></h1>
+      <p>Динамичный монтаж для TikTok, Reels и YouTube Shorts. Эффекты, субтитры и быстрый темп, которые удерживают внимание.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Заказать монтаж</a>
+        <a class="btn secondary" href="#portfolio">Наши работы</a>
       </div>
     </div>
-    <button class="btn" type="submit">Отправить заявку в Telegram ↗</button>
-    <p class="note">Форма не списывает деньги и не загружает файлы. Исходники и оплату согласуем в переписке.</p>
-  </form>
-</section>
+  </section>
 
-<section class="section" id="digital">
-  <div class="section-head">
-    <div class="eyebrow">CUTFAST DIGITAL</div>
-    <h2>Магазин создателя контента</h2>
-    <p class="intro">Цифровые материалы и практические инструменты для коротких видео.</p>
-  </div>
-  <div class="grid">
-    <article class="card product-card">
-      <span class="pill">СКОРО</span>
-      <h3>Набор субтитров</h3>
-      <p>Стили оформления, идеи и шаблоны титров для коротких видео.</p>
-      <a class="btn secondary" href="https://t.me/Champan_boss">Узнать о запуске</a>
-    </article>
-    <article class="card product-card">
-      <span class="pill">СКОРО</span>
-      <h3>Пак эффектов</h3>
-      <p>Идеи зумов, переходов, звуков и визуальных акцентов.</p>
-      <a class="btn secondary" href="https://t.me/Champan_boss">Узнать о запуске</a>
-    </article>
-    <article class="card product-card">
-      <span class="pill">СКОРО</span>
-      <h3>Чек-лист монтажа</h3>
-      <p>Порядок действий для подготовки ролика к публикации.</p>
-      <a class="btn secondary" href="https://t.me/Champan_boss">Узнать о запуске</a>
-    </article>
-    <article class="card product-card highlight">
-      <span class="pill">УЖЕ ДОСТУПЕН</span>
-      <h3>CUTFAST Creator Pack</h3>
-      <div class="price">€2</div>
-      <p>10 сценариев, 20 хуков, идеи монтажа, стили субтитров и контент-план на 7 дней.</p>
-      <a class="btn" href="https://boosty.to/cutfast/posts/556e8592-62a9-418e-8d4e-fcb480549074" target="_blank" rel="noopener noreferrer">Купить Creator Pack ↗</a>
-    </article>
-  </div>
-</section>
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Наши услуги</h2>
+      <p class="intro">Помогаем превращать обычные видео в динамичный контент.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="emoji">🎬</div>
+          <h3>Монтаж Shorts</h3>
+          <p>Короткие вертикальные ролики для TikTok, Reels и YouTube Shorts.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">⚡</div>
+          <h3>Динамичный монтаж</h3>
+          <p>Переходы, эффекты, приближения, звуки и быстрый темп.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">💬</div>
+          <h3>Субтитры</h3>
+          <p>Читаемые анимированные субтитры для удержания внимания.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">🎨</div>
+          <h3>Оформление</h3>
+          <p>Обложки, визуальный стиль и оформление коротких видео.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="section" id="reviews">
-  <div class="section-head">
-    <div class="eyebrow">ОТЗЫВЫ</div>
-    <h2>Мнение клиентов</h2>
-  </div>
-  <div class="review-empty">
-    Здесь появятся реальные отзывы клиентов CUTFAST после первых заказов.
-    Мы не публикуем выдуманные оценки или комментарии.
-  </div>
-</section>
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Портфолио</h2>
+      <p class="intro">Здесь будут размещаться примеры наших работ.</p>
+      <div class="grid">
+        <div class="portfolio-box">🎥<br>Пример работы №1<br>Видео скоро появится</div>
+        <div class="portfolio-box">🎥<br>Пример работы №2<br>Видео скоро появится</div>
+        <div class="portfolio-box">🎥<br>Пример работы №3<br>Видео скоро появится</div>
+      </div>
+    </div>
+  </section>
 
-<section class="section" id="free-guide">
-  <div class="cta">
-    <div class="eyebrow">БЕСПЛАТНЫЙ СОВЕТ</div>
-    <h2>Перед публикацией проверь ролик</h2>
-    <p class="intro">Убедись, что начало цепляет внимание, субтитры читаются, звук не перегружен, а важный момент не обрезан.</p>
-    <a class="btn secondary" href="#order">Нужна помощь с монтажом?</a>
-  </div>
-</section>
+  <section id="prices">
+    <div class="container">
+      <h2 class="section-title">Пакеты монтажа</h2>
+      <p class="intro">Выбери подходящий вариант и отправь заявку.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>START</h3>
+          <p>Для первого знакомства</p>
+          <div class="price">€2 <small>/ видео</small></div>
+          <ul><li>1 короткий ролик</li><li>Базовый монтаж</li><li>Субтитры</li></ul>
+          <button class="btn" onclick="choosePackage('START — 1 видео — €2')">Выбрать</button>
+        </article>
+        <article class="card featured">
+          <span class="soon">ПОПУЛЯРНЫЙ ВЫБОР</span>
+          <h3>PRO</h3>
+          <p>Для регулярного контента</p>
+          <div class="price">€10 <small>/ 5 видео</small></div>
+          <ul><li>5 коротких роликов</li><li>Динамичный монтаж</li><li>Субтитры и эффекты</li></ul>
+          <button class="btn" onclick="choosePackage('PRO — 5 видео — €10')">Выбрать</button>
+        </article>
+        <article class="card">
+          <h3>MAX</h3>
+          <p>Для активного продвижения</p>
+          <div class="price">€20 <small>/ 10 видео</small></div>
+          <ul><li>10 коротких роликов</li><li>Динамичный монтаж</li><li>Эффекты и субтитры</li></ul>
+          <button class="btn" onclick="choosePackage('MAX — 10 видео — €20')">Выбрать</button>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="section" id="faq">
-  <div class="section-head">
-    <div class="eyebrow">FAQ</div>
-    <h2>Частые вопросы</h2>
-  </div>
-  <details>
-    <summary>Какие видео вы монтируете?</summary>
-    <p>Короткие вертикальные ролики для TikTok, Instagram Reels и YouTube Shorts.</p>
-  </details>
-  <details>
-    <summary>Как заказать монтаж?</summary>
-    <p>Заполни форму на сайте. Она подготовит сообщение в Telegram, где можно обсудить исходники, сроки и детали.</p>
-  </details>
-  <details>
-    <summary>Как оплатить монтаж?</summary>
-    <p>Способ оплаты и условия согласуются индивидуально в переписке до начала работы.</p>
-  </details>
-  <details>
-    <summary>Как получить Creator Pack?</summary>
-    <p>Нажми кнопку покупки. Она откроет страницу продукта на Boosty. Условия оплаты и получения файла смотри на странице Boosty.</p>
-  </details>
-  <details>
-    <summary>Можно ли заказать индивидуальный монтаж?</summary>
-    <p>Да. Выбери индивидуальный расчёт в форме и опиши свою задачу.</p>
-  </details>
-</section>
+  <section id="digital">
+    <div class="container">
+      <h2 class="section-title">Цифровой магазин</h2>
+      <p class="intro">Материалы и инструменты для создателей контента.</p>
+      <div class="grid">
+        <article class="card highlight">
+          <span class="soon">УЖЕ ДОСТУПЕН</span>
+          <h3>CUTFAST Creator Pack</h3>
+          <p>Сценарии, хуки, идеи монтажа, стили субтитров и контент-план на 7 дней.</p>
+          <div class="price">€2</div>
+          <a class="btn" href="https://boosty.to/cutfast/posts/556e8592-62a9-418e-8d4e-fcb480549074" target="_blank" rel="noopener">Купить на Boosty</a>
+        </article>
+        <article class="card">
+          <span class="soon">СКОРО</span>
+          <h3>Creator Templates</h3>
+          <p>Шаблоны для создания коротких видео.</p>
+        </article>
+        <article class="card">
+          <span class="soon">СКОРО</span>
+          <h3>Editing Presets</h3>
+          <p>Подборка идей и настроек для монтажа.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<section class="section">
-  <div class="cta">
-    <div class="eyebrow">LET'S CREATE</div>
-    <h2>Готов сделать свой контент ярче?</h2>
-    <p class="intro">Расскажи о своей идее — обсудим подходящий формат и монтаж.</p>
-    <a class="btn" href="https://t.me/Champan_boss">Написать CUTFAST в Telegram ↗</a>
-  </div>
-</section>
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Заказать монтаж</h2>
+      <p class="intro">Расскажи о своём проекте — заявка откроется в Telegram.</p>
+      <div class="form-wrap">
+        <form id="orderForm">
+          <label for="name">Твоё имя</label>
+          <input id="name" required placeholder="Как к тебе обращаться?">
 
-<footer class="footer">
-  <div class="footer-inner">
-    <div><strong>CUT<span class="accent">FAST</span></strong> · Короткие видео с характером</div>
-    <div><a href="https://t.me/Champan_boss">Telegram</a> · © CUTFAST 2026</div>
-  </div>
+          <label for="package">Пакет</label>
+          <select id="package">
+            <option>START — 1 видео — €2</option>
+            <option>PRO — 5 видео — €10</option>
+            <option>MAX — 10 видео — €20</option>
+            <option>Индивидуальный заказ</option>
+          </select>
+
+          <label for="platform">Платформа</label>
+          <select id="platform">
+            <option>TikTok</option>
+            <option>Instagram Reels</option>
+            <option>YouTube Shorts</option>
+            <option>Другое</option>
+          </select>
+
+          <label for="details">Описание заказа</label>
+          <textarea id="details" placeholder="Какое видео нужно смонтировать?"></textarea>
+
+          <button class="btn" type="submit">Отправить заявку в Telegram</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Вопросы и ответы</h2>
+      <div class="faq-item">
+        <h3>Сколько занимает монтаж?</h3>
+        <p>Сроки согласовываются индивидуально после обсуждения проекта.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Какие видео можно заказать?</h3>
+        <p>TikTok, Reels, YouTube Shorts и другие короткие ролики.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Как заказать?</h3>
+        <p>Заполни форму выше. Она подготовит сообщение для отправки в Telegram.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Как получить Creator Pack?</h3>
+        <p>Перейди на Boosty и оформи покупку опубликованного продукта.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">CUT<span>FAST</span></div>
+  <p>Динамичный монтаж. Сильный контент.</p>
+  <p>Telegram: <a href="https://t.me/Champan_boss">@Champan_boss</a></p>
+  <p>© 2026 CUTFAST. All rights reserved.</p>
 </footer>
 
-</div>
 <script>
-document.querySelectorAll("[data-package]").forEach(link => {
-  link.addEventListener("click", () => {
-    document.getElementById("pack").value = link.dataset.package;
+  function choosePackage(value) {
+    document.getElementById('package').value = value;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.getElementById('orderForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const pack = document.getElementById('package').value;
+    const platform = document.getElementById('platform').value;
+    const details = document.getElementById('details').value.trim();
+
+    const message =
+      'Здравствуйте! Хочу заказать монтаж в CUTFAST.%0A' +
+      'Имя: ' + encodeURIComponent(name) + '%0A' +
+      'Пакет: ' + encodeURIComponent(pack) + '%0A' +
+      'Платформа: ' + encodeURIComponent(platform) + '%0A' +
+      'Описание: ' + encodeURIComponent(details);
+
+    window.open('https://t.me/Champan_boss?text=' + message, '_blank');
   });
-});
-
-document.getElementById("orderForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const data = new FormData(event.target);
-  const message =
-    "Заявка CUTFAST\n" +
-    "Имя: " + data.get("name") + "\n" +
-    "Контакт: " + (data.get("contact") || "не указан") + "\n" +
-    "Пакет: " + data.get("pack") + "\n" +
-    "Площадка: " + data.get("platform") + "\n" +
-    "Задача: " + (data.get("details") || "обсудим в чате");
-
-  window.location.href =
-    "https://t.me/Champan_boss?text=" + encodeURIComponent(message);
-});
 </script>
+
 </body>
 </html>
